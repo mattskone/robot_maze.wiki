@@ -7,7 +7,10 @@ The practical minimum width of the corridor is about 50 cm.
 #### Notes on getting here
  - Out of the box, the GoPiGo is unlikely to drive in a straight line ([demo here](https://www.youtube.com/watch?v=4XvIpAYGqWs)).  This can be corrected using the `trim` function on the `gopigo` module.
  - The location of the sensor mount at the extreme front of the robot caused a problem with distance measurement because a turn or rotate motion could result in an inaccurate measurement.  For example, if the robot sensed an obstacle 20cm at 90 degrees to the right, then rotated 30 degrees to the left, the sensor would read a greater distance because the front of the robot had swung away from the obstacle, even though the body of the robot hadn't displaced any further from the obstacle.  I corrected this by remounting the sensor on the "roof" panel, directly over the axis of the drive wheels.
+ - On battery power, a `speed` setting of 60 was sufficient to perform the commanded movements.  However, on cable power, no `speed` setting below 120 would actually make the wheels turn.
+ - Early experiments indicated that the ultrasonic sensor readings included some amount of error.  After graphing the results of controlled experiments, I discovered that the error was predictable according to an approximately linear function.
 
 #### Outstanding issues
+Open issues are documented in the [Issues list](https://github.com/mattskone/robot_maze/issues).
 
 #### Next steps
