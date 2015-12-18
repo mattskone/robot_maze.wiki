@@ -5,7 +5,8 @@ When placed in any position and orientation in a straight corridor, the robot wi
 The practical minimum width of the corridor is about 50 cm.
 
 #### Notes on getting here
- - Out of the box, the GoPiGo is unlikely to drive in a straight line ([demo here](https://www.youtube.com/watch?v=4XvIpAYGqWs)).
+ - Out of the box, the GoPiGo is unlikely to drive in a straight line ([demo here](https://www.youtube.com/watch?v=4XvIpAYGqWs)).  This can be corrected using the `trim` function on the `gopigo` module.
+ - The location of the sensor mount at the extreme front of the robot caused a problem with distance measurement because a turn or rotate motion could result in an inaccurate measurement.  For example, if the robot sensed an obstacle 20cm at 90 degrees to the right, then rotated 30 degrees to the left, the sensor would read a greater distance because the front of the robot had swung away from the obstacle, even though the body of the robot hadn't displaced any further from the obstacle.  I corrected this by remounting the sensor on the "roof" panel, directly over the axis of the drive wheels.
 
 #### Outstanding issues
 
